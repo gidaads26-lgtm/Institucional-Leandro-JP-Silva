@@ -66,7 +66,7 @@ section{position:relative}
 .btn svg{width:1.3rem;height:1.3rem;flex:none}
 .btn .rastro{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;pointer-events:none}
 .btn::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--ambar);opacity:0;transform:scale(1);transition:transform .5s var(--ease),opacity .5s var(--ease);pointer-events:none}
-@media (hover:hover){.btn:hover::after{opacity:.75;transform:scale(1.08,1.28)}.btn:hover{transform:translateY(-1px)}}
+
 .btn:active{transform:scale(.97)}
 .btn--claro{--bg:var(--cafe);--fg:var(--marfim)}
 .btn--claro::after{border-color:var(--cafe)}
@@ -317,6 +317,22 @@ section{position:relative}
 .js .hero.pronto .hero__palco::before{transform:translate(16px,16px);transition:opacity .8s var(--ease) .5s,transform 1.1s var(--ease) .5s}
 .js .hero .pilula{opacity:0;transform:scale(.8)}
 .js .hero.pronto .pilula{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--d,.9s)}
+
+/* ---------- cúpula: a cor sobe por baixo e sai pelo topo ---------- */
+.btn{--cup:var(--cafe);--cup-fg:var(--marfim);transition:transform .2s var(--ease),color .35s var(--ease)}
+.hero .btn,.escuro .btn,.topo .btn,.barra-agendar .btn,.caixa-duvida .btn,.objetivos .btn{--cup:var(--marfim);--cup-fg:var(--tinta)}
+.btn--claro,.escuro .btn--claro{--cup:var(--ambar);--cup-fg:var(--tinta)}
+.btn--contorno{--cup:var(--marfim);--cup-fg:var(--tinta)}
+.icone-redondo{--cup:var(--ambar);--cup-fg:var(--tinta);transition:transform .2s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+a.icone-redondo::before{display:none}
+.cupula{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;pointer-events:none}
+.cupula i{position:absolute;left:-25%;top:100%;width:150%;height:250%;border-radius:50%;background:var(--cup);transition:transform .55s var(--ease)}
+.entra .cupula i{transform:translateY(-70%)}
+.sai .cupula i{transform:translateY(-140%)}
+.volta .cupula i{transition:none}
+.btn.entra,.icone-redondo.entra{color:var(--cup-fg)}
+a.icone-redondo.entra{border-color:var(--ambar)}
+.btn--contorno.entra{box-shadow:inset 0 0 0 1.5px var(--marfim)}
 
 /* ---------- interações (menu, CTAs, caixas, etiquetas) ---------- */
 .menu a.atual{opacity:1}
@@ -789,16 +805,26 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
     if(ic && a.dataset.toast === "whats" && !reduz){ ic.classList.remove("balanca"); void ic.offsetWidth; ic.classList.add("balanca"); }
   });
 
-  /* onda a partir do toque */
-  d.addEventListener("pointerdown", function(e){
-    var b = e.target.closest(".btn"); if(!b || reduz) return;
-    var r = b.getBoundingClientRect(), s = d.createElement("span"), cx = d.createElement("span");
-    cx.className = "rastro"; s.className = "onda";
-    s.style.left = (e.clientX - r.left) + "px"; s.style.top = (e.clientY - r.top) + "px";
-    s.style.setProperty("--s", Math.ceil(Math.hypot(r.width, r.height) / 6));
-    cx.appendChild(s); b.appendChild(cx);
-    setTimeout(function(){ cx.remove(); }, 650);
-  });
+  /* cúpula de cor: sobe por baixo ao passar o mouse ou tocar, sai pelo topo ao soltar */
+  function cupula(el){
+    var c = d.createElement("span"); c.className = "cupula"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<i></i>";
+    el.appendChild(c);
+    var bola = c.firstChild, t;
+    function entra(){ clearTimeout(t); el.classList.remove("sai", "volta"); el.classList.add("entra"); }
+    function sai(){
+      if(!el.classList.contains("entra")) return;
+      el.classList.remove("entra"); el.classList.add("sai"); clearTimeout(t);
+      t = setTimeout(function(){ el.classList.add("volta"); el.classList.remove("sai"); void bola.offsetWidth; el.classList.remove("volta"); }, reduz ? 0 : 560);
+    }
+    el.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") entra(); });
+    el.addEventListener("pointerleave", function(e){ if(e.pointerType === "mouse") sai(); });
+    el.addEventListener("pointerdown", function(e){ if(e.pointerType !== "mouse") entra(); });
+    el.addEventListener("pointerup", function(e){ if(e.pointerType !== "mouse") setTimeout(sai, 160); });
+    el.addEventListener("pointercancel", sai);
+    el.addEventListener("focus", function(){ if(el.matches(":focus-visible")) entra(); });
+    el.addEventListener("blur", sai);
+  }
+  d.querySelectorAll(".btn, a.icone-redondo").forEach(cupula);
   d.querySelectorAll(".icone-redondo").forEach(function(c){
     c.addEventListener("touchstart", function(){ c.classList.add("cheio"); }, {passive:true});
     c.addEventListener("touchend", function(){ setTimeout(function(){ c.classList.remove("cheio"); }, 350); });
