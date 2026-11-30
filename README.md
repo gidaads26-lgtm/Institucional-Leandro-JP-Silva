@@ -6,7 +6,7 @@ Site de uma página, sem dependências: um único `index.html` com CSS, JavaScri
 
 1. Na Vercel, clique em "Add New > Project" e importe este repositório.
 2. Não mude nada nas configurações: o `vercel.json` já diz para publicar a pasta `site/` sem build.
-3. Depois do deploy, confira se o endereço é `https://institucional-leandro-jp-silva.vercel.app`.
+3. Depois do deploy, confira se o endereço é `https://leandrojpsilvahipnoterapeuta.vercel.app`.
    Se for outro, troque `DOMINIO` em `fonte/build.py`, rode o build e envie de novo.
    O cartão do WhatsApp depende desse endereço estar certo.
 

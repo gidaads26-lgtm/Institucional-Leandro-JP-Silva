@@ -36,7 +36,7 @@ CEP = "40290-100"
 
 # Endereço público do site, sem barra no fim. Usado no cartão do WhatsApp (og:image precisa de URL completa).
 # Quando o domínio próprio estiver pronto, troque aqui, rode o build e aumente o ?v= da og:image no template.
-DOMINIO = "https://institucional-leandro-jp-silva.vercel.app"
+DOMINIO = "https://leandrojpsilvahipnoterapeuta.vercel.app"
 
 # Formação: lista de frases curtas (ex.: "Formação em Hipnose Clínica pelo Instituto X").
 # Vazia = o parágrafo não aparece. PENDENTE.
