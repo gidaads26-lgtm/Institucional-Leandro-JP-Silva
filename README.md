@@ -2,6 +2,22 @@
 
 Site de uma página, sem dependências: um único `index.html` com CSS, JavaScript e fotos embutidas.
 
+## Publicar na Vercel
+
+1. Na Vercel, clique em "Add New > Project" e importe este repositório.
+2. Não mude nada nas configurações: o `vercel.json` já diz para publicar a pasta `site/` sem build.
+3. Depois do deploy, confira se o endereço é `https://institucional-leandro-jp-silva.vercel.app`.
+   Se for outro, troque `DOMINIO` em `fonte/build.py`, rode o build e envie de novo.
+   O cartão do WhatsApp depende desse endereço estar certo.
+
+### Cartão do WhatsApp
+
+O cartão usa `site/og-image.jpg` (1200x630) e as tags Open Graph do `index.html`.
+O WhatsApp guarda a prévia de cada link em cache: depois de mudar a imagem, aumente o número
+em `og-image.jpg?v=2` no `template.html` (para `?v=3`, e assim por diante) e rode o build.
+Para testar, cole o link numa conversa do WhatsApp ou no
+[Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
+
 ## Pastas
 
 - `site/`: o que vai para a hospedagem. Envie os quatro arquivos para a raiz do domínio:

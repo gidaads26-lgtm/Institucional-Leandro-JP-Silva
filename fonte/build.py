@@ -34,8 +34,9 @@ CIDADE = "Salvador"
 UF = "BA"
 CEP = "40290-100"
 
-# Domínio final do site, sem barra no fim. PENDENTE.
-DOMINIO = "https://seudominio.com.br"
+# Endereço público do site, sem barra no fim. Usado no cartão do WhatsApp (og:image precisa de URL completa).
+# Quando o domínio próprio estiver pronto, troque aqui, rode o build e aumente o ?v= da og:image no template.
+DOMINIO = "https://institucional-leandro-jp-silva.vercel.app"
 
 # Formação: lista de frases curtas (ex.: "Formação em Hipnose Clínica pelo Instituto X").
 # Vazia = o parágrafo não aparece. PENDENTE.
@@ -116,7 +117,7 @@ def main():
     foto_cons = ""
     if FOTOS_CONSULTORIO:
         foto_cons = '<div class="fotos-consultorio">' + "".join(
-            f'<figure class="foto-consultorio rv" style="--d:{i*0.1:.1f}s"><img src="{b64(arq)}" alt="{esc(alt)}" loading="lazy"></figure>'
+            f'<figure class="foto-consultorio abre"><img src="{b64(arq)}" alt="{esc(alt)}" loading="lazy"></figure>'
             for i, (arq, alt) in enumerate(FOTOS_CONSULTORIO)) + '</div>' 
 
     trocas = {
