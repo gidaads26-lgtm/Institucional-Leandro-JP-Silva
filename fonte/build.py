@@ -28,11 +28,12 @@ INSTAGRAM = "https://www.instagram.com/leandrojpsilva_hipnoterapeuta/"
 GOOGLE_NEGOCIO = ""
 
 CIDADE_UF = "Salvador/BA"
-BAIRRO = "Brotas"
-RUA = "R. Urbino de Aguiar, 401"
+BAIRRO = "Pituba"
+RUA = "Rua General Antônio Sampaio, nº 17"
+LOCAL = "Hórus Corpo e Mente"  # nome do espaço onde fica o consultório
 CIDADE = "Salvador"
 UF = "BA"
-CEP = "40290-100"
+CEP = ""  # PENDENTE: CEP do novo endereço
 
 # Endereço público do site, sem barra no fim. Usado no cartão do WhatsApp (og:image precisa de URL completa).
 # Quando o domínio próprio estiver pronto, troque aqui, rode o build e aumente o ?v= da og:image no template.
@@ -50,7 +51,7 @@ DEPOIMENTOS = []
 
 # Fotos do consultório (arquivo em fotos/, texto alternativo). Lista vazia = não aparecem.
 FOTOS_CONSULTORIO = [
-    ("consultorio-recepcao.jpg", "Recepção do consultório, em Brotas"),
+    ("consultorio-recepcao.jpg", "Recepção do Hórus Corpo e Mente, na Pituba"),
     ("consultorio-sala.jpg", "Sala de atendimento do consultório"),
 ]
 
@@ -92,8 +93,9 @@ def secao_depoimentos():
 
 
 def main():
-    endereco_completo = f"{RUA}, {BAIRRO}, {CIDADE}/{UF}, CEP {CEP}"
-    mapa = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{RUA}, {BAIRRO}, {CIDADE} {UF}, {CEP}")
+    cep_txt = f", CEP {CEP}" if CEP else ""
+    endereco_completo = f"{RUA}, {LOCAL}, {BAIRRO}, {CIDADE}/{UF}{cep_txt}"
+    mapa = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{RUA.replace('nº ', '')}, {BAIRRO}, {CIDADE} {UF}")
     google = GOOGLE_NEGOCIO or ("https://www.google.com/maps/search/?api=1&query="
                                 + urllib.parse.quote(f"{NOME} {RUA} {CIDADE}"))
     jsonld = {
@@ -104,12 +106,14 @@ def main():
         "url": DOMINIO + "/",
         "image": DOMINIO + "/og-image.jpg",
         "address": {"@type": "PostalAddress", "streetAddress": RUA, "addressLocality": CIDADE,
-                    "addressRegion": UF, "postalCode": CEP, "addressCountry": "BR"},
+                    "addressRegion": UF, "addressCountry": "BR"},
         "areaServed": [CIDADE, "Online"],
         "sameAs": [INSTAGRAM] + ([GOOGLE_NEGOCIO] if GOOGLE_NEGOCIO else []),
     }
     if WHATSAPP:
         jsonld["telephone"] = "+" + WHATSAPP
+    if CEP:
+        jsonld["address"]["postalCode"] = CEP
 
     formacao = ""
     if FORMACAO:
@@ -125,7 +129,7 @@ def main():
         "{{NOME}}": esc(NOME), "{{PRIMEIRO_NOME}}": PRIMEIRO_NOME, "{{PROFISSAO}}": esc(PROFISSAO),
         "{{WHATSAPP}}": WHATSAPP, "{{INSTAGRAM}}": INSTAGRAM, "{{GOOGLE_NEGOCIO}}": esc(google),
         "{{MAPA}}": esc(mapa), "{{CIDADE_UF}}": CIDADE_UF, "{{BAIRRO}}": BAIRRO,
-        "{{ENDERECO_LINHA1}}": esc(f"{RUA}, {BAIRRO}"), "{{ENDERECO_LINHA2}}": esc(f"{CIDADE}/{UF}, CEP {CEP}"),
+        "{{ENDERECO_LINHA1}}": esc(RUA), "{{ENDERECO_LINHA2}}": esc(f"{LOCAL}, {BAIRRO}, {CIDADE}/{UF}{cep_txt}"),
         "{{JSONLD}}": json.dumps(jsonld, ensure_ascii=False),
         "{{FOTO_HERO}}": b64(FOTO_HERO), "{{FOTO_SOBRE}}": b64(FOTO_SOBRE),
         "{{DEPOIMENTOS_SECAO}}": secao_depoimentos(), "{{FORMACAO}}": formacao,
