@@ -231,7 +231,7 @@ section{position:relative}
 
 /* ---------- depoimentos ---------- */
 .depo-grade{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1.25rem}
-.depo{padding:2rem;border-radius:var(--raio);background:var(--cafe-2);border:1px solid var(--linha-escura);display:flex;flex-direction:column;gap:1.25rem}
+.depo{margin:0;padding:2rem;border-radius:var(--raio);background:var(--cafe-2);border:1px solid var(--linha-escura);display:flex;flex-direction:column;gap:1.25rem}
 .depo blockquote{margin:0;font:500 1.15rem/1.5 var(--titulo)}
 .depo figcaption{display:flex;align-items:center;gap:.8rem;margin-top:auto}
 .depo .av{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--ambar);color:var(--tinta);font:600 1.2rem var(--titulo);overflow:hidden;flex:none}
@@ -342,6 +342,30 @@ a.icone-redondo::before{display:none}
 .btn.entra,.icone-redondo.entra{color:var(--cup-fg)}
 a.icone-redondo.entra{border-color:var(--ambar)}
 .btn--contorno.entra{box-shadow:inset 0 0 0 1.5px var(--marfim)}
+
+/* ---------- depoimentos e avaliação no Google ---------- */
+.depoimentos{background:var(--nogueira);color:var(--marfim)}
+.depoimentos .cabeca p{opacity:.88}
+.depoimentos .depo{background:var(--marfim);color:var(--tinta);border-color:transparent}
+.depoimentos .depo small{color:var(--ambar-escuro)}
+.estrelas{display:flex;gap:.2rem;color:var(--ambar-escuro)}
+.estrelas svg{width:1.05rem;height:1.05rem}
+.avaliar{margin-top:clamp(2rem,4vw,3rem);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.25rem 1.75rem;align-items:center;padding:1.75rem 2rem;border-radius:var(--raio);background:var(--cafe);border:1px solid var(--linha-escura)}
+.avaliar .anel-icone{color:var(--ambar)}
+.avaliar h3{font-size:1.55rem}
+.avaliar p{margin-top:.35rem;color:rgba(246,239,231,.84);max-width:34rem}
+.avaliar__acoes{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.link-google{display:inline-flex;align-items:center;min-height:44px;color:var(--marfim);font-weight:500;text-decoration:underline;text-decoration-color:var(--ambar);text-decoration-thickness:2px;text-underline-offset:5px;transition:opacity .2s var(--ease)}
+.link-google:active{opacity:.65}
+.rodape .avalie{display:block;margin-top:.15rem;font-size:.95rem;color:rgba(246,239,231,.78)}
+.rodape .avalie a{display:inline-flex;align-items:center;min-height:44px;color:var(--ambar);font-weight:600;text-underline-offset:5px}
+.rodape .avalie a:active{opacity:.65}
+@media (max-width:759px){
+  .avaliar{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:1.75rem 1.4rem}
+  .avaliar p{margin-inline:auto}
+  .avaliar__acoes{align-self:stretch}
+  .avaliar__acoes .btn{width:100%}
+}
 
 /* ---------- interações (menu, CTAs, caixas, etiquetas) ---------- */
 .menu a.atual{opacity:1}
@@ -502,6 +526,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
   <symbol id="i-olho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   <symbol id="i-fala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M12 8v5M9.5 10.5h5"/></symbol>
   <symbol id="i-coracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.8l-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z"/></symbol>
   <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s5.5 6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 9.5 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
   <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 1.5-3.5 3.5-3 6 2.5 0 3-2 3-6z"/><path d="M12 3c2.5 1.5 3.5 3.5 3 6-2.5 0-3-2-3-6z"/><path d="M3 12h18"/><path d="M12 9v11"/><path d="M12 15c-1.5 0-3 1-4 3"/><path d="M12 15c1.5 0 3 1 4 3"/><path d="M12 18l-1.5 2.5M12 18l1.5 2.5"/></symbol>
   <symbol id="i-passo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><path d="M15 4h4v4"/></symbol>
@@ -797,11 +822,12 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
     <p class="nome">{{NOME}}</p>
     <p class="prof">{{PROFISSAO}}</p>
     <a class="agende" href="#" data-whats="agendar" data-toast="whats">Agende sua consulta de avaliação</a>
+    <p class="avalie">Já é paciente? <a href="{{GOOGLE_AVALIAR}}" target="_blank" rel="noopener" data-toast="google">Avalie no Google</a></p>
     <address>{{ENDERECO_LINHA1}}, {{ENDERECO_LINHA2}}<br>Presencial e online.</address>
     <div class="redes">
       <a class="icone-redondo" href="{{INSTAGRAM}}" target="_blank" rel="noopener" data-toast="insta" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
       <a class="icone-redondo" href="#" data-whats="agendar" data-toast="whats" aria-label="WhatsApp"><svg><use href="#i-whats"/></svg></a>
-      <a class="icone-redondo" href="{{GOOGLE_NEGOCIO}}" target="_blank" rel="noopener" aria-label="Perfil no Google"><svg><use href="#i-google"/></svg></a>
+      <a class="icone-redondo" href="{{GOOGLE_NEGOCIO}}" target="_blank" rel="noopener" data-toast="google" aria-label="Perfil no Google"><svg><use href="#i-google"/></svg></a>
     </div>
     <hr>
     <small>© <span data-ano>2026</span> {{NOME}}. Todos os direitos reservados. <a href="#inicio">Voltar ao topo</a></small>
@@ -835,7 +861,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
   var aviso = d.querySelector(".aviso"), tAviso;
   d.addEventListener("click", function(e){
     var a = e.target.closest("[data-toast]"); if(!a) return;
-    aviso.textContent = a.dataset.toast === "insta" ? "Abrindo o Instagram de " + PRIMEIRO_NOME + "…" : "Abrindo o WhatsApp de " + PRIMEIRO_NOME + "…";
+    aviso.textContent = a.dataset.toast === "insta" ? "Abrindo o Instagram de " + PRIMEIRO_NOME + "…" : a.dataset.toast === "google" ? "Abrindo o perfil de " + PRIMEIRO_NOME + " no Google…" : "Abrindo o WhatsApp de " + PRIMEIRO_NOME + "…";
     aviso.classList.add("visivel"); clearTimeout(tAviso);
     tAviso = setTimeout(function(){ aviso.classList.remove("visivel"); }, 2600);
     var ic = a.matches(".btn, .icone-redondo") ? a : null;

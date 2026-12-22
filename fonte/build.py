@@ -25,7 +25,10 @@ WHATSAPP = "557191280780"
 INSTAGRAM = "https://www.instagram.com/leandrojpsilva_hipnoterapeuta/"
 
 # Link do perfil no Google Meu Negócio. Vazio = abre uma busca no Google Maps.
-GOOGLE_NEGOCIO = ""
+GOOGLE_NEGOCIO = "https://g.page/r/CWdeaKWnzAP-ECE"
+
+# Link que abre direto a tela de avaliação do perfil no Google.
+GOOGLE_AVALIAR = "https://g.page/r/CWdeaKWnzAP-ECE/review"
 
 CIDADE_UF = "Salvador/BA"
 BAIRRO = "Pituba"
@@ -43,10 +46,12 @@ DOMINIO = "https://leandrojpsilvahipnoterapeuta.vercel.app"
 # Vazia = o parágrafo não aparece. PENDENTE.
 FORMACAO = []
 
-# Depoimentos reais e autorizados. Vazia = a seção não aparece. PENDENTE.
+# Depoimentos reais. Copie das avaliações do Google Meu Negócio as que o Leandro escolher.
+# A seção aparece sempre, com o convite para avaliar; os cartões só aparecem quando a lista tem itens.
 # Exemplo:
-# {"nome": "Mariana S.", "tema": "Ansiedade", "texto": "...", "foto": ""}
-# "foto" é o nome de um arquivo em fotos/ (opcional). Sem foto, aparece a inicial.
+# {"nome": "Mariana S.", "texto": "...", "nota": 5, "fonte": "Avaliação no Google", "foto": ""}
+# "nota" (1 a 5) e "foto" (arquivo em fotos/) são opcionais. Sem foto, aparece a inicial.
+# "fonte" é opcional; o padrão é "Avaliação no Google".
 DEPOIMENTOS = []
 
 # Fotos do consultório (arquivo em fotos/, texto alternativo). Lista vazia = não aparecem.
@@ -76,20 +81,38 @@ def esc(t):
 
 
 def secao_depoimentos():
-    if not DEPOIMENTOS:
-        return ""
     cards = []
     for i, d in enumerate(DEPOIMENTOS):
         if d.get("foto"):
             av = f'<span class="av"><img src="{b64(d["foto"])}" alt="" loading="lazy"></span>'
         else:
             av = f'<span class="av" aria-hidden="true">{esc(d["nome"][:1].upper())}</span>'
+        estrelas = ""
+        if d.get("nota"):
+            n = max(1, min(5, int(d["nota"])))
+            estrelas = (f'<span class="estrelas" role="img" aria-label="Nota {n} de 5">'
+                        + '<svg><use href="#i-estrela"/></svg>' * n + '</span>')
+        fonte = d.get("fonte") or "Avaliação no Google"
         cards.append(
-            f'<figure class="depo rv" style="--d:{i*0.1:.1f}s"><blockquote>“{esc(d["texto"])}”</blockquote>'
-            f'<figcaption>{av}<span><b>{esc(d["nome"])}</b><small>{esc(d["tema"])}</small></span></figcaption></figure>')
-    return ('<section class="secao escuro" id="depoimentos"><div class="wrap">'
-            '<div class="cabeca"><h2 class="arco">Quem passou por aqui</h2></div>'
-            f'<div class="depo-grade" style="--n:{len(DEPOIMENTOS)}">' + "".join(cards) + '</div></div></section>')
+            f'<figure class="depo rv" style="--d:{i*0.1:.1f}s">{estrelas}<blockquote>“{esc(d["texto"])}”</blockquote>'
+            f'<figcaption>{av}<span><b>{esc(d["nome"])}</b><small>{esc(fonte)}</small></span></figcaption></figure>')
+    if cards:
+        intro = "Avaliações deixadas no perfil do Leandro no Google."
+        grade = f'<div class="depo-grade" style="--n:{min(3, len(cards))}">' + "".join(cards) + '</div>'
+    else:
+        intro = "As avaliações de quem já se consultou com o Leandro ficam reunidas no perfil dele no Google."
+        grade = ""
+    return ('<section class="secao depoimentos" id="depoimentos"><div class="wrap">'
+            '<div class="cabeca"><h2 class="arco">Quem passou por aqui</h2>'
+            f'<p class="rv">{intro}</p></div>' + grade +
+            '<div class="avaliar rv">'
+            '<span class="anel-icone" aria-hidden="true"><svg><use href="#i-estrela"/></svg></span>'
+            '<div class="avaliar__txt"><h3>Já passou por uma consulta?</h3>'
+            '<p>Conte como foi. A sua avaliação no Google ajuda outras pessoas a encontrar esse cuidado.</p></div>'
+            '<div class="avaliar__acoes">'
+            f'<a class="btn" href="{esc(GOOGLE_AVALIAR)}" target="_blank" rel="noopener" data-toast="google"><svg><use href="#i-estrela"/></svg>Avaliar meu atendimento</a>'
+            f'<a class="link-google" href="{esc(GOOGLE_NEGOCIO)}" target="_blank" rel="noopener" data-toast="google">Ver as avaliações no Google</a>'
+            '</div></div></div></section>')
 
 
 def main():
@@ -133,7 +156,7 @@ def main():
         "{{JSONLD}}": json.dumps(jsonld, ensure_ascii=False),
         "{{FOTO_HERO}}": b64(FOTO_HERO), "{{FOTO_SOBRE}}": b64(FOTO_SOBRE),
         "{{DEPOIMENTOS_SECAO}}": secao_depoimentos(), "{{FORMACAO}}": formacao,
-        "{{FOTO_CONSULTORIO}}": foto_cons,
+        "{{FOTO_CONSULTORIO}}": foto_cons, "{{GOOGLE_AVALIAR}}": esc(GOOGLE_AVALIAR),
     }
     out = (AQUI / "template.html").read_text(encoding="utf-8")
     for k, v in trocas.items():
