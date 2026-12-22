@@ -218,12 +218,20 @@ section{position:relative}
 .cartao-endereco .link-mapa{margin-top:auto}
 .link-mapa{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--ambar);font-weight:600;text-underline-offset:5px}
 .link-mapa svg{width:1.2rem;height:1.2rem}
-.cartao-online{padding:2.1rem;border-radius:var(--raio);background:#fff;border:1px solid var(--linha-clara);display:flex;flex-direction:column;gap:1rem}
-.lista-check{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.lista-check li{display:flex;gap:.7rem;align-items:flex-start}
-.lista-check svg{width:1.3rem;height:1.3rem;margin-top:.22rem;color:var(--ambar-escuro);flex:none}
-.cartao-online .obs{font-size:.98rem;color:#4a3a32}
-.cartao-online .btn{align-self:flex-start;margin-top:.5rem}
+.cartao-online{position:relative;overflow:hidden;padding:2.1rem;border-radius:var(--raio);background:#fff;border:1px solid var(--linha-clara);display:flex;flex-direction:column;gap:1.1rem}
+.cartao-online::after{content:"";position:absolute;width:13rem;aspect-ratio:1;right:-6.5rem;top:-6.5rem;border-radius:50%;border:1px solid var(--linha-clara);pointer-events:none}
+.online__topo{display:flex;align-items:center;gap:1rem}
+.online__topo .anel-icone{color:var(--ambar-escuro)}
+.online__topo p{margin-top:.15rem;color:#5a463b}
+.online__intro{font-weight:600;color:var(--nogueira);margin-top:.25rem}
+.requisitos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.requisitos li{display:flex;align-items:center;gap:.75rem;padding:.8rem .9rem;border-radius:18px;background:var(--marfim);font-size:.98rem;line-height:1.35}
+.req__ic{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--cafe);color:var(--ambar);flex:none}
+.req__ic svg{width:1.15rem;height:1.15rem}
+.cartao-online .obs{display:flex;gap:.7rem;align-items:flex-start;padding:.9rem 1rem;border-radius:18px;background:rgba(233,160,75,.13);border:1px solid rgba(138,84,32,.18);font-size:.95rem;line-height:1.5;color:#4a3a32}
+.cartao-online .obs svg{width:1.25rem;height:1.25rem;flex:none;margin-top:.1rem;color:var(--ambar-escuro)}
+.cartao-online .btn{align-self:flex-start;margin-top:.25rem}
+@media (max-width:480px){.requisitos{grid-template-columns:minmax(0,1fr)}}
 .fotos-consultorio{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:0}
 .foto-consultorio{margin:0;border-radius:var(--raio);overflow:hidden;aspect-ratio:4/3}
 .foto-consultorio img{width:100%;height:100%;object-fit:cover}
@@ -534,6 +542,12 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
   <symbol id="i-fala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M12 8v5M9.5 10.5h5"/></symbol>
   <symbol id="i-coracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
   <symbol id="i-estrela" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.8l-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="i-porta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16"/><path d="M4 20.5h16"/><circle cx="14.5" cy="12.5" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a12 12 0 0 1 17 0"/><path d="M6.5 12.8a7.7 7.7 0 0 1 11 0"/><path d="M9.5 16a3.4 3.4 0 0 1 5 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-poltrona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V7.5A2.5 2.5 0 0 1 8.5 5h7A2.5 2.5 0 0 1 18 7.5V11"/><path d="M4 11.5a1.5 1.5 0 0 1 3 0V14h10v-2.5a1.5 1.5 0 0 1 3 0V17H4z"/><path d="M6 17v2M18 17v2"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
   <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s5.5 6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 9.5 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
   <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 1.5-3.5 3.5-3 6 2.5 0 3-2 3-6z"/><path d="M12 3c2.5 1.5 3.5 3.5 3 6-2.5 0-3-2-3-6z"/><path d="M3 12h18"/><path d="M12 9v11"/><path d="M12 15c-1.5 0-3 1-4 3"/><path d="M12 15c1.5 0 3 1 4 3"/><path d="M12 18l-1.5 2.5M12 18l1.5 2.5"/></symbol>
   <symbol id="i-passo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><path d="M15 4h4v4"/></symbol>
@@ -556,7 +570,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
     <nav aria-label="Menu do celular">
       <a href="#metodo">Método</a><a href="#atendimentos">Atendimentos</a><a href="#local">Local</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Agendar consulta</a>
+    <a class="btn" href="#" data-whats="agendar" data-toast="whats">Agendar consulta</a>
     <a class="painel__insta" href="{{INSTAGRAM}}" target="_blank" rel="noopener" data-toast="insta"><span class="icone-redondo" aria-hidden="true"><svg><use href="#i-insta"/></svg></span>Siga no Instagram</a>
   </div>
 </header>
@@ -575,7 +589,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
     <div class="hero__texto">
       <h1 class="ent" style="--d:.25s">Quanto tempo a ansiedade ainda vai decidir por você?</h1>
       <p class="hero__sub ent" style="--d:.45s">Uso hipnose clínica e regressão terapêutica para descobrir com você o que mantém a ansiedade acesa.</p>
-      <a class="btn ent" style="--d:.6s" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Quero agendar minha consulta</a>
+      <a class="btn ent" style="--d:.6s" href="#" data-whats="agendar" data-toast="whats">Quero agendar minha consulta</a>
     </div>
   </div>
 </section>
@@ -587,7 +601,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
       <h2 class="arco" style="font-size:clamp(2rem,4.2vw,3.1rem)">Coisas que muita gente sente e pouca gente conta</h2>
       <p class="destaque rv">Ansiedade não diz nada sobre o seu caráter. Muitas vezes é um registro antigo que continua tocando no presente.</p>
       <p class="apoio rv" style="--d:.1s">Quando a mente passa tempo demais em alerta, o corpo acompanha. O sono, o trabalho e as relações começam a girar em torno do medo de que algo dê errado. Se alguma destas frases parece ter sido escrita por você, vale conversar.</p>
-      <a class="btn btn--claro rv" style="--d:.15s" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Quero agendar minha consulta</a>
+      <a class="btn btn--claro rv" style="--d:.15s" href="#" data-whats="agendar" data-toast="whats">Quero agendar minha consulta</a>
     </div>
     <ul class="frases" aria-label="Frases de quem convive com a ansiedade">
       <li class="rv">“Antes de um compromisso importante, passo a noite ensaiando tudo o que pode dar errado.”</li>
@@ -714,7 +728,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
       <li class="passo rv" style="--d:.24s"><span class="num" aria-hidden="true">4</span><h3>Acompanhamento</h3><p>Entre as consultas, observamos o que mudou na sua rotina e ajustamos o caminho sempre que preciso.</p></li>
     </ol>
     </div>
-    <div class="acao-centro"><a class="btn" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Quero agendar minha consulta</a></div>
+    <div class="acao-centro"><a class="btn" href="#" data-whats="agendar" data-toast="whats">Quero agendar minha consulta</a></div>
   </div>
 </section>
 
@@ -735,16 +749,19 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
         <a class="link-mapa" href="{{MAPA}}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Ver no mapa</a>
       </div>
       <div class="cartao-online rv" style="--d:.1s">
-        <h3>Consultas online</h3>
-        <p>Para a consulta por videochamada, você só precisa de:</p>
-        <ul class="lista-check">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Um lugar tranquilo, sem interrupções</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Internet estável</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Fones de ouvido</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Uma poltrona ou cama para se acomodar</li>
+        <div class="online__topo">
+          <span class="anel-icone" aria-hidden="true"><svg><use href="#i-video"/></svg></span>
+          <div><h3>Consultas online</h3><p>Por videochamada, de onde você estiver.</p></div>
+        </div>
+        <p class="online__intro">Você só precisa de:</p>
+        <ul class="requisitos">
+          <li><span class="req__ic" aria-hidden="true"><svg><use href="#i-porta"/></svg></span>Um lugar tranquilo, sem interrupções</li>
+          <li><span class="req__ic" aria-hidden="true"><svg><use href="#i-wifi"/></svg></span>Internet estável</li>
+          <li><span class="req__ic" aria-hidden="true"><svg><use href="#i-fone"/></svg></span>Fones de ouvido</li>
+          <li><span class="req__ic" aria-hidden="true"><svg><use href="#i-poltrona"/></svg></span>Uma poltrona ou cama para se acomodar</li>
         </ul>
-        <p class="obs">Se a conexão cair, retomamos de onde paramos. Você pode abrir os olhos e interromper a consulta a qualquer momento.</p>
-        <a class="btn btn--claro" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Agendar consulta</a>
+        <p class="obs"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>Se a conexão cair, retomamos de onde paramos. Você pode abrir os olhos e interromper a consulta a qualquer momento.</span></p>
+        <a class="btn btn--claro" href="#" data-whats="agendar" data-toast="whats">Agendar consulta</a>
       </div>
     </div>
   </div>
@@ -766,7 +783,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
         {{FORMACAO}}
       </div>
       <div class="acoes rv">
-        <a class="btn" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Agendar minha consulta</a>
+        <a class="btn" href="#" data-whats="agendar" data-toast="whats">Agendar minha consulta</a>
         <a class="btn btn--contorno" href="{{INSTAGRAM}}" target="_blank" rel="noopener" data-toast="insta"><svg><use href="#i-insta"/></svg>Siga no Instagram</a>
       </div>
     </div>
@@ -798,7 +815,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
     </div>
     <div class="caixa-duvida rv">
       <div><h3>Ficou alguma pergunta sem resposta?</h3><p>Me chame no WhatsApp e eu respondo pessoalmente.</p></div>
-      <a class="btn" href="#" data-whats="duvida" data-toast="whats"><svg><use href="#i-whats"/></svg>Tirar minha dúvida</a>
+      <a class="btn" href="#" data-whats="duvida" data-toast="whats">Tirar minha dúvida</a>
     </div>
     </div>
     </div>
@@ -817,7 +834,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
     <h2 class="arco">Seu próximo passo pode ser <em>uma mensagem</em></h2>
     <p class="rv">Me conte o que você está vivendo. Pelo WhatsApp, a gente acerta o dia e o horário da avaliação, presencial ou online.</p>
     <div class="linha-acao rv" style="--d:.1s">
-      <a class="btn" href="#" data-whats="agendar" data-toast="whats"><svg><use href="#i-whats"/></svg>Quero agendar minha consulta</a>
+      <a class="btn" href="#" data-whats="agendar" data-toast="whats">Quero agendar minha consulta</a>
     </div>
   </div>
 </section>
@@ -841,7 +858,7 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
   </div>
 </footer>
 
-<div class="barra-agendar" aria-hidden="true"><a class="btn" href="#" data-whats="agendar" data-toast="whats" tabindex="-1"><svg><use href="#i-whats"/></svg>Quero agendar minha consulta</a></div>
+<div class="barra-agendar" aria-hidden="true"><a class="btn" href="#" data-whats="agendar" data-toast="whats" tabindex="-1">Quero agendar minha consulta</a></div>
 <div class="aviso" role="status" aria-live="polite"></div>
 
 <script>
