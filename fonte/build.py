@@ -53,13 +53,13 @@ FORMACAO = []
 # "nota" (1 a 5) e "foto" (arquivo em fotos/) são opcionais. Sem foto, aparece a inicial.
 # "fonte" é opcional; o padrão é "Avaliação no Google".
 DEPOIMENTOS = [
-    {"nome": "Paulo Sousa", "nota": 5,
+    {"nome": "Paulo Sousa", "nota": 5, "foto": "avaliacao-paulo.jpg",
      "texto": "Foi uma experiência muito interessante e especial! Foi minha primeira vez realizando uma sessão de "
               "hipnoterapia com Leandro, e posso dizer que foi uma experiência muito positiva. Ele é uma pessoa "
               "incrível, transmite confiança e conduz a sessão com uma dinâmica muito interessante e envolvente. "
               "Foi um momento de aprendizado, autoconhecimento e reflexão. Gostei muito da experiência e, com "
               "certeza, foi algo que me surpreendeu positivamente!"},
-    {"nome": "Juliana Santana", "nota": 5,
+    {"nome": "Juliana Santana", "nota": 5, "foto": "avaliacao-juliana.jpg",
      "texto": "Bem localizado, boas instalações e recepção acolhedora. O terapeuta Leandro foi uma grata surpresa "
               "durante o período do tratamento. Além de passar muita segurança em todo processo, se mostrou um "
               "profissional capacitado, atencioso, dedicado e acima de tudo muito humanizado. Só coisas boas a relatar!"},
@@ -99,7 +99,7 @@ def secao_depoimentos():
     cards = []
     for i, d in enumerate(DEPOIMENTOS):
         if d.get("foto"):
-            av = f'<span class="av"><img src="{b64(d["foto"])}" alt="" loading="lazy"></span>'
+            av = f'<span class="av"><img src="{b64(d["foto"])}" alt="Foto de {esc(d["nome"])}" width="200" height="200" loading="lazy"></span>'
         else:
             av = f'<span class="av" aria-hidden="true">{esc(d["nome"][:1].upper())}</span>'
         estrelas = ""
