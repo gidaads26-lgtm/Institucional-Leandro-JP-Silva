@@ -231,8 +231,12 @@ section{position:relative}
 
 /* ---------- depoimentos ---------- */
 .depo-grade{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1.25rem}
-.depo{margin:0;padding:2rem;border-radius:var(--raio);background:var(--cafe-2);border:1px solid var(--linha-escura);display:flex;flex-direction:column;gap:1.25rem}
+.depo-grade--destaque{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.depo-grade--destaque .depo:first-child{grid-row:span 2}
+.depo-grade--destaque .depo:first-child blockquote{font-size:1.5rem;line-height:1.5}
+.depo{position:relative;margin:0;padding:2rem;border-radius:var(--raio);background:var(--cafe-2);border:1px solid var(--linha-escura);display:flex;flex-direction:column;gap:1.25rem}
 .depo blockquote{margin:0;font:500 1.15rem/1.5 var(--titulo)}
+.depo::before{content:"\201C";position:absolute;right:1.5rem;top:.4rem;font:700 5.5rem/1 var(--titulo);color:var(--ambar);opacity:.35;pointer-events:none}
 .depo figcaption{display:flex;align-items:center;gap:.8rem;margin-top:auto}
 .depo .av{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--ambar);color:var(--tinta);font:600 1.2rem var(--titulo);overflow:hidden;flex:none}
 .depo .av img{width:100%;height:100%;object-fit:cover}
@@ -328,14 +332,14 @@ section{position:relative}
 .js .hero.pronto .pilula{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--d,.9s)}
 
 /* ---------- cúpula: a cor sobe por baixo e sai pelo topo ---------- */
-.btn{--cup:var(--cafe);--cup-fg:var(--marfim);transition:transform .2s var(--ease),color .35s var(--ease)}
-.hero .btn,.escuro .btn,.topo .btn,.barra-agendar .btn,.caixa-duvida .btn,.objetivos .btn{--cup:var(--marfim);--cup-fg:var(--tinta)}
+.btn{--cup:var(--tinta);--cup-fg:var(--marfim);transition:transform .2s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.btn.entra:not(.btn--claro):not(.btn--contorno){box-shadow:inset 0 0 0 1.5px var(--ambar)}
 .btn--claro,.escuro .btn--claro{--cup:var(--ambar);--cup-fg:var(--tinta)}
 .btn--contorno{--cup:var(--marfim);--cup-fg:var(--tinta)}
 .icone-redondo{--cup:var(--ambar);--cup-fg:var(--tinta);transition:transform .2s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
 a.icone-redondo::before{display:none}
 .cupula{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;pointer-events:none}
-.cupula i{position:absolute;left:-25%;top:100%;width:150%;height:250%;border-radius:50%;background:var(--cup);transition:transform .55s var(--ease)}
+.cupula i{position:absolute;left:-25%;top:100%;width:150%;height:250%;border-radius:50%;background:var(--cup);transition:transform .6s var(--ease)}
 .entra .cupula i{transform:translateY(-70%)}
 .sai .cupula i{transform:translateY(-140%)}
 .volta .cupula i{transition:none}
@@ -475,7 +479,10 @@ body.menu-aberto .barra-agendar{transform:translateY(110%)}
   .local__grade{gap:1rem}
   .cartao-endereco,.cartao-online{padding:1.6rem}
   .cartao-online .btn{align-self:stretch}
-  .depo-grade{grid-template-columns:minmax(0,1fr)}
+  .depo-grade,.depo-grade--destaque{grid-template-columns:minmax(0,1fr)}
+  .depo-grade--destaque .depo:first-child{grid-row:auto}
+  .depo-grade--destaque .depo:first-child blockquote,.depo blockquote{font-size:1.06rem;line-height:1.55}
+  .depo{padding:1.6rem 1.5rem}
   .sobre__texto{text-align:center}
   .sobre .bio{margin-inline:auto;text-align:left}
   .acoes{justify-content:center}

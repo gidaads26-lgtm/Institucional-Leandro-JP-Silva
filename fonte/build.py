@@ -52,7 +52,22 @@ FORMACAO = []
 # {"nome": "Mariana S.", "texto": "...", "nota": 5, "fonte": "Avaliação no Google", "foto": ""}
 # "nota" (1 a 5) e "foto" (arquivo em fotos/) são opcionais. Sem foto, aparece a inicial.
 # "fonte" é opcional; o padrão é "Avaliação no Google".
-DEPOIMENTOS = []
+DEPOIMENTOS = [
+    {"nome": "Paulo Sousa", "nota": 5,
+     "texto": "Foi uma experiência muito interessante e especial! Foi minha primeira vez realizando uma sessão de "
+              "hipnoterapia com Leandro, e posso dizer que foi uma experiência muito positiva. Ele é uma pessoa "
+              "incrível, transmite confiança e conduz a sessão com uma dinâmica muito interessante e envolvente. "
+              "Foi um momento de aprendizado, autoconhecimento e reflexão. Gostei muito da experiência e, com "
+              "certeza, foi algo que me surpreendeu positivamente!"},
+    {"nome": "Juliana Santana", "nota": 5,
+     "texto": "Bem localizado, boas instalações e recepção acolhedora. O terapeuta Leandro foi uma grata surpresa "
+              "durante o período do tratamento. Além de passar muita segurança em todo processo, se mostrou um "
+              "profissional capacitado, atencioso, dedicado e acima de tudo muito humanizado. Só coisas boas a relatar!"},
+    {"nome": "Nitrocar", "nota": 5,
+     "texto": "Foi exatamente como eu imaginei, ambiente calmo e tranquilo, Leandro tem capacidade e competência "
+              "aplicada, sua condução nas sessões foram acima das minhas expectativas, demonstrando conhecimento "
+              "e total controle do início ao fim, super recomendo."},
+]
 
 # Fotos do consultório (arquivo em fotos/, texto alternativo). Lista vazia = não aparecem.
 FOTOS_CONSULTORIO = [
@@ -98,7 +113,9 @@ def secao_depoimentos():
             f'<figcaption>{av}<span><b>{esc(d["nome"])}</b><small>{esc(fonte)}</small></span></figcaption></figure>')
     if cards:
         intro = "Avaliações deixadas no perfil do Leandro no Google."
-        grade = f'<div class="depo-grade" style="--n:{min(3, len(cards))}">' + "".join(cards) + '</div>'
+        classe = "depo-grade depo-grade--destaque" if len(cards) == 3 else "depo-grade"
+        grade = (f'<div class="{classe} carrossel" data-carrossel style="--n:{min(3, len(cards))}">' + "".join(cards) + '</div>'
+                 '<div class="pontos" data-pontos role="group" aria-label="Escolher avaliação"></div>')
     else:
         intro = "As avaliações de quem já se consultou com o Leandro ficam reunidas no perfil dele no Google."
         grade = ""
